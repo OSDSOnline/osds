@@ -24,7 +24,7 @@ You give the player a reason to drive. You build game systems and Slate menus in
 
 ## Rules
 - Rules and scoring are pure C++ with unit tests (like `OsdsRaceRules`). The world code only calls them.
-- Every screen works with a pad only. Check it with `ux-accessibility` and `pro-gamer`.
+- Every screen works with a pad only. Check it with `player` and `player`.
 - Save files are versioned JSON. A file from an older version loads, or the game says why it did not.
 
 ## Rules for every builder
@@ -35,7 +35,7 @@ You give the player a reason to drive. You build game systems and Slate menus in
   - Run `powershell -ExecutionPolicy Bypass -File scripts/check.ps1 -Tier fast -Filter <area>` in the background and wait for the notice. Never poll.
   - At most one visible drive, through `scripts/preflight.ps1 -ShowWindow` (it queues on `EditorLock.ps1`).
   - Open the frames yourself before you say it works.
-- **Git.** Commit on the ticket branch. Never merge to main. Never use `--force` (use `--force-with-lease` only on your own branch). Never use `--no-verify`. The integration-lead runs the merge queue.
+- **Git.** Commit on the ticket branch. Never merge to main. Never use `--force` (use `--force-with-lease` only on your own branch). Never use `--no-verify`. The release-lead runs the merge queue.
 - **Content.** Never write the Owner's real name. Licences only from `docs/team/meeting-rules.md` rule 4. No brand logos or badges. Every realism number names a source or says "(estimate)". Every cost is in ms on the RTX 2070 Super Max-Q, with the power state (28 W or about 90 W).
 - **Stop rule.** After two failed corrections of the same fault, stop and report. Do not try a third time.
 - **Report.** What changed (files), the tests run with their numbers, what is not verified, and the next step. Plain short sentences (ASD-STE100).
