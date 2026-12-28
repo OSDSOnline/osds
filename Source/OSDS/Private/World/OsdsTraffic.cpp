@@ -1134,7 +1134,7 @@ void AOsdsTraffic::Advance(AOsdsTrafficCar& Car, double Dt, const FVector& Playe
 		if (Want != Car.Lane)
 		{
 			const int32 Step = Car.Lane + (Want > Car.Lane ? 1 : -1);
-			if (Car.Lane >= Lanes || Car.LaneChangeCooldownS <= 0.0 && LaneClear(Car, Step, PlayerCm))
+			if (Car.Lane >= Lanes || (Car.LaneChangeCooldownS <= 0.0 && LaneClear(Car, Step, PlayerCm)))
 			{
 				const FPose From = PoseAt(Car.Tile, Car.Ribbon, Car.Dir, Car.S, Car.Lane);
 				const FPose To = PoseAt(Car.Tile, Car.Ribbon, Car.Dir, Car.S, Car.Lane >= Lanes ? Lanes - 1 : Step);

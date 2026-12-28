@@ -194,7 +194,7 @@ void UOsdsTripSubsystem::TickPlanning()
 		Fail(FString::Printf(TEXT("No road to %s was found. Pick a nearer place, or check your internet."), *Candidates[0].Title));
 		return;
 	}
-	if (!bRoute || bSurprise && !FOsdsTrip::IsSurpriseLength(Route.TotalLengthM()))
+	if (!bRoute || (bSurprise && !FOsdsTrip::IsSurpriseLength(Route.TotalLengthM())))
 	{
 		Gps->ClearRoute();
 		NextCandidate();
@@ -232,7 +232,7 @@ void UOsdsTripSubsystem::TickDriving(float DeltaTime)
 	const bool bJumped = FOsdsTrip::DistanceM(LastLon, LastLat, Lon, Lat) > 500.0;
 	LastLon = Lon;
 	LastLat = Lat;
-	if (bJumped || !Gps || !Gps->HasRoute() && !Gps->IsBusy())
+	if (bJumped || !Gps || (!Gps->HasRoute() && !Gps->IsBusy()))
 	{
 		Cancel();
 		return;
