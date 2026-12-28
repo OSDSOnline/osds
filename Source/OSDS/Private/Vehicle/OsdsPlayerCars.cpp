@@ -130,9 +130,9 @@ namespace OsdsPlayerCarsPrivate
 			break;
 		}
 		case EJson::Object:
-			for (const TPair<FString, TSharedPtr<FJsonValue>>& Pair : Value->AsObject()->Values)
+			for (const auto& Pair : Value->AsObject()->Values)
 			{
-				CheckStrings(Pair.Value, Where.IsEmpty() ? Pair.Key : Where + TEXT(".") + Pair.Key, Name, Out);
+				CheckStrings(Pair.Value, Where.IsEmpty() ? FString(Pair.Key) : Where + TEXT(".") + Pair.Key, Name, Out);
 			}
 			break;
 		default:

@@ -43,7 +43,7 @@ bool OsdsColourLooks::Parse(const FString& Json, TMap<FString, FOsdsColourLook>&
 		OutError = TEXT("no \"classes\" object");
 		return false;
 	}
-	for (const TPair<FString, TSharedPtr<FJsonValue>>& Entry : (*Classes)->Values)
+	for (const auto& Entry : (*Classes)->Values)
 	{
 		const TSharedPtr<FJsonObject> Obj = Entry.Value.IsValid() ? Entry.Value->AsObject() : nullptr;
 		if (!Obj.IsValid()) { continue; }
@@ -61,7 +61,7 @@ bool OsdsColourLooks::Parse(const FString& Json, TMap<FString, FOsdsColourLook>&
 				FMath::Clamp(static_cast<float>((*Gain)[1]->AsNumber()), 0.9f, 1.1f),
 				FMath::Clamp(static_cast<float>((*Gain)[2]->AsNumber()), 0.9f, 1.1f), 1.0f);
 		}
-		OutByClass.Add(Entry.Key, Look);
+		OutByClass.Add(FString(Entry.Key), Look);
 	}
 	return true;
 }

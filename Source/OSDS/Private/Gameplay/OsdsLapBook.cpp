@@ -240,7 +240,7 @@ bool FOsdsLapBook::FromJson(const FString& Json)
 	Recs.Reset();
 	SplitsByTrack.Reset();
 	StartByTrack.Reset();
-	for (const TPair<FString, TSharedPtr<FJsonValue>>& T : (*Tracks)->Values)
+	for (const auto& T : (*Tracks)->Values)
 	{
 		const TSharedPtr<FJsonObject> Track = T.Value.IsValid() ? T.Value->AsObject() : nullptr;
 		if (!Track.IsValid()) continue;
@@ -271,7 +271,7 @@ bool FOsdsLapBook::FromJson(const FString& Json)
 		}
 		const TSharedPtr<FJsonObject>* Cars = nullptr;
 		if (!Track->TryGetObjectField(TEXT("cars"), Cars)) continue;
-		for (const TPair<FString, TSharedPtr<FJsonValue>>& C : (*Cars)->Values)
+		for (const auto& C : (*Cars)->Values)
 		{
 			if (!C.Value.IsValid()) continue;
 			// Version 2: the car's laps, one for each version of the car physics. Version 1: its one lap.

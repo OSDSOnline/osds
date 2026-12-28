@@ -113,9 +113,9 @@ TArray<FString> OsdsPresentationProfiles::AvailableIds()
 	FString Error;
 	if (LoadRoot(Cars, Error))
 	{
-		for (const TPair<FString, TSharedPtr<FJsonValue>>& Pair : Cars->Values)
+		for (const auto& Pair : Cars->Values)
 		{
-			Ids.Add(Pair.Key);
+			Ids.Add(FString(Pair.Key));
 		}
 		for (const FString& Id : OsdsPlayerCars::FindIds())
 		{
@@ -403,7 +403,7 @@ bool OsdsPresentationProfiles::Load(const FString& CarId, FOsdsCarPresentationPr
 	const TSharedPtr<FJsonObject>* Roles = nullptr;
 	if (Car->TryGetObjectField(TEXT("roles"), Roles) && Roles)
 	{
-		for (const TPair<FString, TSharedPtr<FJsonValue>>& Pair : (*Roles)->Values)
+		for (const auto& Pair : (*Roles)->Values)
 		{
 			EOsdsCarMaterialRole Role;
 			if (!OsdsCarMaterialRoles::FromString(Pair.Value->AsString(), Role))
@@ -411,17 +411,17 @@ bool OsdsPresentationProfiles::Load(const FString& CarId, FOsdsCarPresentationPr
 				OutError = FString::Printf(TEXT("%s.roles.%s: unknown role '%s'"), *Where, *Pair.Key, *Pair.Value->AsString());
 				return false;
 			}
-			OutProfile.Roles.Add(Pair.Key, Role);
+			OutProfile.Roles.Add(FString(Pair.Key), Role);
 		}
 	}
 	const TSharedPtr<FJsonObject>* Tints = nullptr;
 	if (Car->TryGetObjectField(TEXT("tints"), Tints) && Tints)
 	{
-		for (const TPair<FString, TSharedPtr<FJsonValue>>& Pair : (*Tints)->Values)
+		for (const auto& Pair : (*Tints)->Values)
 		{
 			EOsdsCarMaterialRole Role;
 			FLinearColor Color;
-			if (!OsdsCarMaterialRoles::FromString(Pair.Key, Role) || !ReadColorValue(Pair.Value, Color))
+			if (!OsdsCarMaterialRoles::FromString(FString(Pair.Key), Role) || !ReadColorValue(Pair.Value, Color))
 			{
 				OutError = FString::Printf(TEXT("%s.tints.%s: needs a known role and a colour"), *Where, *Pair.Key);
 				return false;

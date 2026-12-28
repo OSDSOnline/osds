@@ -555,12 +555,12 @@ bool OsdsGltf::Load(const FString& Path, FOsdsGltfModel& OutModel, FString& OutE
 	}
 	if (const TSharedPtr<FJsonObject> Extras = GetObject(Asset, TEXT("extras")))
 	{
-		for (const TPair<FString, TSharedPtr<FJsonValue>>& Pair : Extras->Values)
+		for (const auto& Pair : Extras->Values)
 		{
 			FString Value;
 			if (Pair.Value.IsValid() && Pair.Value->TryGetString(Value))
 			{
-				OutModel.AssetExtras.Add(Pair.Key, Value);
+				OutModel.AssetExtras.Add(FString(Pair.Key), Value);
 			}
 		}
 	}
