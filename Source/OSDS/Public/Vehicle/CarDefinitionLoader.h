@@ -5,7 +5,7 @@
 #include "CoreMinimal.h"
 #include "Vehicle/CarDefinition.h"
 
-/** Strict reader for the canonical data/cars/*.json files. */
+/** Strict reader for the canonical JSON files in data/cars. */
 class FOsdsCarDefinitionLoader
 {
 public:

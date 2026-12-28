@@ -49,7 +49,7 @@ namespace OsdsStreetProps
 	OSDS_API UMaterialInterface* OwnMaterial(const TArray<FString>& Textures, double Rough, double Metal, bool bOnGround = true);
 	/** A model that comes without simple collision gets its bounding box, so a car stops at it. Game thread, before a component of it registers. */
 	OSDS_API void GiveCollision(UStaticMesh* Mesh);
-	/** The mesh of a model that is not a cooked asset (data/art/props/*.glb), built once. Game thread. */
+	/** The mesh of a model that is not a cooked asset (GLB files in data/art/props), built once. Game thread. */
 	OSDS_API UStaticMesh* LoadModelMesh(const FString& Path);
 
 	/**
