@@ -21,6 +21,11 @@ def selection(paths):
 
     folders = tuple(p + '/' for p in entries('GameFolders'))
     files = set(entries('GameFiles'))
+    # Vulkan SM6 compiles these CARLA materials even when OSDS overrides them.
+    files.update({
+        'Static/Ground/Mine_01/Materials/T_Landscape_01_M',
+        'Static/Static/00_LegacyAssets/Materials/FireHydrant/T_FireHydrant_h',
+    })
     skips = json.loads((ROOT / 'data/carla/skip.json').read_text())['skip']
     exclude = {item['path'].lower() for item in skips}
     prefixes = tuple(p.rstrip('*') if p.endswith('*') else p + '/' for p in exclude)
@@ -86,6 +91,10 @@ def main():
         check_asset(src)
         dst = ROOT / 'Content/Carla' / path
         dst.parent.mkdir(parents=True, exist_ok=True)
+        if dst.exists():
+            old, new = dst.stat(), src.stat()
+            if (old.st_size, old.st_mtime_ns) == (new.st_size, new.st_mtime_ns):
+                continue
         shutil.copy2(src, dst)
 
 
