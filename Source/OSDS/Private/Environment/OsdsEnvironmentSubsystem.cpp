@@ -440,10 +440,9 @@ void UOsdsEnvironmentSubsystem::OnWorldBeginPlay(UWorld& InWorld)
 		return;
 	}
 
-	for (TActorIterator<AOsdsEnvironment> It(&InWorld); It; ++It)
+	if (TActorIterator<AOsdsEnvironment> It(&InWorld); It)
 	{
 		Environment = *It;
-		break;
 	}
 	if (!Environment)
 	{
