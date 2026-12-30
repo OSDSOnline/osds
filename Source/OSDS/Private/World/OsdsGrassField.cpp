@@ -288,12 +288,12 @@ return (off + float3(Rel.xy * (spread - 1.0), 0.0)) * keep - Rel * (1.0 - keep);
 	AddInput(Offset, TEXT("Cam"), AddExpression<UMaterialExpressionCameraPositionWS>(Material));
 	AddInput(Offset, TEXT("T"), AddExpression<UMaterialExpressionTime>(Material));
 	AddInput(Offset, TEXT("Wind"), Wind);
-	for (const TCHAR* Name : { TEXT("Now"), TEXT("Field") })
+	for (const TCHAR* InputName : { TEXT("Now"), TEXT("Field") })
 	{
 		UMaterialExpressionVectorParameter* P = AddExpression<UMaterialExpressionVectorParameter>(Material);
-		P->ParameterName = *(FString(TEXT("Wind")) + Name);
+		P->ParameterName = *(FString(TEXT("Wind")) + InputName);
 		P->DefaultValue = FLinearColor::Transparent;
-		AddInput(Offset, Name, P, 5);
+		AddInput(Offset, InputName, P, 5);
 	}
 	AddInput(Offset, TEXT("NearM"), ScalarParam(Material, TEXT("NearM"), static_cast<float>(bCards ? NearCardsM : NearBladesM)));
 	AddInput(Offset, TEXT("RadiusM"), ScalarParam(Material, TEXT("RadiusM"), 60.f));

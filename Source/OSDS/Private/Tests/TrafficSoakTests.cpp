@@ -102,11 +102,10 @@ bool FOsdsTrafficSoakTest::RunTest(const FString& Parameters)
 		// Drive here): a frame later no car may stand within 15 m of it.
 		if (!bPlaced && Clock > 120.0)
 		{
-			for (TActorIterator<AOsdsTrafficCar> It(Bench.GetWorld()); It; ++It)
+			if (TActorIterator<AOsdsTrafficCar> It(Bench.GetWorld()); It)
 			{
 				Traffic->TestFocusCm = It->GetActorLocation() + FVector(150.0, 0.0, 0.0);
 				bPlaced = true;
-				break;
 			}
 		}
 		else if (bPlaced && NearAfterPlace < 0)

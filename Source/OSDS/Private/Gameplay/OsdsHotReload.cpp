@@ -226,10 +226,10 @@ namespace OsdsHotReload
 			OutError = TEXT("not a JSON object");
 			return false;
 		}
-		for (const TPair<FString, TSharedPtr<FJsonValue>>& Field : Root->Values)
+		for (const auto& Field : Root->Values)
 		{
 			double Value = 0.0;
-			if (!Field.Key.StartsWith(TEXT("_")) && Field.Value.IsValid() && Field.Value->TryGetNumber(Value))
+			if (!FStringView(Field.Key).StartsWith(TEXT("_")) && Field.Value.IsValid() && Field.Value->TryGetNumber(Value))
 			{
 				Env->SetLookParameter(FName(*Field.Key), static_cast<float>(Value));
 			}

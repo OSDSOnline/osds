@@ -1,6 +1,6 @@
 # Build OSDS from source
 
-OSDS is an Unreal Engine 5.8 project for Windows.
+OSDS uses Unreal Engine 5.8. See the [Linux build and packaging instructions](linux-building.md) for Linux x86-64.
 
 ![Four steps: install Unreal Engine 5.8.4, Visual Studio and Bun; build the OSDSEditor target; play by adding -game; test with scripts\check.ps1.](images/guide/building-steps.svg)
 

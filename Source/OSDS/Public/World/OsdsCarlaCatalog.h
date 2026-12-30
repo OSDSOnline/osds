@@ -17,7 +17,7 @@ class UStaticMesh;
 struct OSDS_API FOsdsCarlaEntry
 {
 	FString Key;
-	/** The asset, /Game/Carla/Static/..., or a model file under data/ (data/art/props/*.glb). */
+	/** The asset, /Game/Carla/Static/..., or a model file under data/ (GLB files in data/art/props). */
 	FString Path;
 	/** grass, bush, tree, crop, prop */
 	FString Kind;

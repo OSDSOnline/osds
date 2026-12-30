@@ -83,7 +83,7 @@ void AOsdsWorldPreview::SpawnLightingIfMissing()
 	{
 		return;
 	}
-	for (TActorIterator<ADirectionalLight> It(World); It; ++It)
+	if (TActorIterator<ADirectionalLight> It(World); It)
 	{
 		return; // the map brings its own sun
 	}

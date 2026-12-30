@@ -80,7 +80,7 @@ AOsdsSignals::AOsdsSignals()
 AOsdsSignals* AOsdsSignals::Find(const UWorld* World)
 {
 	if (!World) return nullptr;
-	for (TActorIterator<AOsdsSignals> It(const_cast<UWorld*>(World)); It; ++It) return *It;
+	if (TActorIterator<AOsdsSignals> It(const_cast<UWorld*>(World)); It) return *It;
 	return nullptr;
 }
 

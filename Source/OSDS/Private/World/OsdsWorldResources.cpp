@@ -2937,9 +2937,9 @@ return col;
 			AddInput(Custom, TEXT("Dormant"), ScalarParam(Material, TEXT("Dormant"), 0.f));
 			AddInput(Custom, TEXT("WildGrass"), ScalarParam(Material, TEXT("WildGrass"), 0.f));
 			AddInput(Custom, TEXT("WildCured"), ScalarParam(Material, TEXT("WildCured"), 0.f));
-			for (const TCHAR* Name : { TEXT("TintGrass"), TEXT("TintSoil"), TEXT("TintSand"), TEXT("TintPaved") })
+			for (const TCHAR* TintName : { TEXT("TintGrass"), TEXT("TintSoil"), TEXT("TintSand"), TEXT("TintPaved") })
 			{
-				AddInput(Custom, Name, VectorParam(Material, Name, FLinearColor::White));
+				AddInput(Custom, TintName, VectorParam(Material, TintName, FLinearColor::White));
 			}
 			{
 				// CARLA's road decal masks (CC-BY 4.0, Static/FX/Decals/Road): alligator cracking, crack

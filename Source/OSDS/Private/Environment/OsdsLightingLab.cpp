@@ -86,7 +86,7 @@ void AOsdsLightingLab::BeginPlay()
 
 AOsdsEnvironment* AOsdsLightingLab::Environment() const
 {
-	for (TActorIterator<AOsdsEnvironment> It(GetWorld()); It; ++It)
+	if (TActorIterator<AOsdsEnvironment> It(GetWorld()); It)
 	{
 		return *It;
 	}

@@ -1464,8 +1464,8 @@ void FOsdsVehicleSim::Step(double DeltaTimeS, int32 Substeps, const FOsdsVehicle
 					// wheel-speed sensors, not tyre force: a wheel turning faster than the car moves
 					// is slip, with or without load (3 m/s floor, as a sensor's reference speed).
 					const double Surface = Wheel.AngularSpeedRadPerSecond * TireRadiusM * SignDirection;
-					const double Ground = Wheel.ForwardSpeedMps * SignDirection;
-					const double FreeSlip = (Surface - Ground) / FMath::Max(FMath::Abs(Ground), 3.0);
+					const double GroundSpeed = Wheel.ForwardSpeedMps * SignDirection;
+					const double FreeSlip = (Surface - GroundSpeed) / FMath::Max(FMath::Abs(GroundSpeed), 3.0);
 					Ratio = FMath::Max(Ratio, FreeSlip / FMath::Max(Car.TractionControlTargetSlipRatio, 0.01));
 				}
 			}

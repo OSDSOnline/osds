@@ -112,7 +112,7 @@ struct FOsdsDriveTelemetry
 };
 
 /** Fixed facts about the mounted car that the shell shapes its controls and
- *  cameras around. All come from the car definition (data/cars/*.json). */
+ *  cameras around. All come from the car definition (JSON files in data/cars). */
 struct FOsdsVehicleSetup
 {
 	FString CarId;
@@ -174,7 +174,7 @@ public:
 	virtual void ResetVehicle(const FTransform& WorldTransform) = 0;
 };
 
-/** Converts data/cars/*.json coordinates (Godot: +X right, +Y up, -Z forward,
+/** Converts coordinates from JSON files in data/cars (Godot: +X right, +Y up, -Z forward,
  *  metres) into pawn-local Unreal centimetres (+X forward, +Y right, +Z up). */
 inline FVector OsdsGodotToLocalCm(const FVector3d& GodotMetres)
 {

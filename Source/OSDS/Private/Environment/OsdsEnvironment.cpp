@@ -662,10 +662,9 @@ void AOsdsEnvironment::ProbeValley(const FVector& Here, float DeltaSeconds)
 		At += FVector(FMath::Cos(Angle), FMath::Sin(Angle), 0.0) * Reach;
 	}
 	double Z = 0.0;
-	for (TActorIterator<AOsdsWorldStreamer> It(GetWorld()); It; ++It)
+	if (TActorIterator<AOsdsWorldStreamer> It(GetWorld()); It)
 	{
 		if (It->SurfaceHeightAt(At, Z)) ValleyNextCm = FMath::Min(ValleyNextCm, Z);
-		break;
 	}
 	if (++ValleyProbe < Points) return;
 	ValleyProbe = 0;
