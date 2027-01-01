@@ -6,7 +6,7 @@
 </p>
 
 <p align="center">
-  <b><a href="https://osdsonline.com">OSDS Is now Online as well; Play Online for $5 a month</a> <br> <p> NOTE FROM CREATOR: Thanks for the support! This is one person shop as well as some friends who are contributing (you all are amazing) please try to support us with a PR, tips, or play online! </p>Drive any road in the US. Race at 36 real tracks.</b><br>
+  <b><a href="https://osdsonline.com">OSDS Is now Online as well; Play Online for $2.99 a month or $29 a year, with no in-game purchases</a> <br> <p> NOTE FROM CREATOR: Thanks for the support! This is one person shop as well as some friends who are contributing (you all are amazing) please try to support us with a PR, tips, or play online! </p>Drive any road in the US. Race at 36 real tracks.</b><br>
   Free and open source, for Windows. <a href="https://ko-fi.com/osdsthegame">Support us on Ko-fi</a> if you enjoy it.
 </p>
 
