@@ -1,5 +1,7 @@
 # OSDS game team: charter and ownership map (14 November 2026)
 
+> The charter below still holds. The team table is from November 2026: the roles were folded into 16 on 2026-12-27, see [README.md](README.md) for who took over what.
+
 ## Charter (owner's words, 2026-11-14)
 
 OSDS is **a realistic driving game that builds the world from real-world data.**

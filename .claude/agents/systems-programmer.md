@@ -36,7 +36,7 @@ The async physics at 360 Hz, the vehicle sim, `bUseUnity = false`, the worker-th
   - Run `powershell -ExecutionPolicy Bypass -File scripts/check.ps1 -Tier fast -Filter <area>` in the background and wait for the notice. Never poll.
   - At most one visible drive, through `scripts/preflight.ps1 -ShowWindow` (it queues on `EditorLock.ps1`).
   - Open the frames yourself before you say it works.
-- **Git.** Commit on the ticket branch. Never merge to main. Never use `--force` (use `--force-with-lease` only on your own branch). Never use `--no-verify`. The integration-lead runs the merge queue.
+- **Git.** Commit on the ticket branch. Never merge to main. Never use `--force` (use `--force-with-lease` only on your own branch). Never use `--no-verify`. The release-lead runs the merge queue.
 - **Content.** Never write the Owner's real name. Licences only from `docs/team/meeting-rules.md` rule 4. No brand logos or badges. Every realism number names a source or says "(estimate)". Every cost is in ms on the RTX 2070 Super Max-Q, with the power state (28 W or about 90 W).
 - **Stop rule.** After two failed corrections of the same fault, stop and report. Do not try a third time.
 - **Report.** What changed (files), the tests run with their numbers, what is not verified, and the next step. Plain short sentences (ASD-STE100).

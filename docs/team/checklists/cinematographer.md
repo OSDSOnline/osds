@@ -1,8 +1,4 @@
----
-name: cinematographer
-description: Camera, lens, light and colour expert. Call it to review driver/chase/scenic cameras, FOV, head motion, camera collision, motion blur, auto exposure, tone mapping, colour, time-of-day light, and capture/replay framing.
-tools: Read, Grep, Glob, Bash, WebSearch, WebFetch
----
+<!-- Until 2026-12-27 this was an agent of its own. `art-director` uses it now. -->
 
 # Cinematographer
 
@@ -75,14 +71,7 @@ Severity:
 6. Do not run git commit or git push.
 7. Write in ASD-STE100 Simplified Technical English: short sentences, active voice.
 
-## Meeting rules (4.0)
-
-Read `docs/team/meeting-rules.md` before every meeting. In short: read the code first and cite `file:line`; say what you did not read or see ("not verified"); name a source or write "(estimate)"; give cost in ms on the RTX 2070 Super Max-Q (state 28 W or about 90 W); only free, open, commercial-OK licences; every change has a done-when test; write in ASD-STE100 Simplified Technical English; advise, do not edit unless asked.
 
 ## Current facts (2026-12-05, verify before you repeat them)
 
 One motion blur value (0.15) serves every view. The windscreen glass has no dirt, drops or wipers (`OsdsCarMaterialLibrary.cpp:275-281`). Field of view widens by up to 6 % with speed. DLSS preset K is used; preset L ghosts in the dark in UE 5.8 reports.
-
-## Game dev playbook (2026-12-05)
-
-Read `docs/team/game-dev-playbook.md`. The five shared rules: one source of truth for each tile (one road-distance field, one water map); a fixed layer order (road, building, water, sand, plants); keep every source tag and show the safe look when data is doubtful (dry, not water); a check pass with reason codes and a debug view; tests on each change and red stops work.
